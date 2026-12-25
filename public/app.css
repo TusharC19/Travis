@@ -1,0 +1,417 @@
+@font-face {
+  font-family: DM;
+  src: url(font.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px DM,
+    sans-serif;
+  color: #192c30;
+  --green: #007e71;
+  background: #eff1ed;
+}
+header,
+nav,
+button,
+dialog a,
+footer a,
+.row,
+h2,
+strong,
+#tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 74px;
+  background: white;
+  padding: 0 3%;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 1px 6px #15352c14;
+}
+strong {
+  font-size: 29px;
+  letter-spacing: -1.6px;
+  font-weight: 850;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+strong svg {
+  color: var(--green);
+  width: 32px;
+  height: 32px;
+  fill: #9ce7cc;
+}
+button,
+dialog a,
+footer a,
+input,
+select {
+  color: inherit;
+  background: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: 600 14px DM;
+  cursor: pointer;
+  text-decoration: none;
+  justify-content: center;
+}
+button:hover,
+a:hover {
+  filter: brightness(0.95);
+  color: var(--green);
+}
+nav button {
+  height: 74px;
+  border-radius: 0;
+  color: #657277;
+  border-bottom: 3px solid transparent;
+  padding-top: 15px;
+}
+nav button:first-child {
+  color: var(--green);
+  border-color: currentColor;
+}
+.ai,
+.primary {
+  background: var(--green);
+  color: white;
+  border-radius: 13px;
+}
+.ai {
+  border-radius: 30px;
+  padding: 12px 21px;
+}
+.primary:hover,
+.ai:hover {
+  color: white;
+  filter: brightness(1.1);
+}
+main {
+  height: calc(100dvh - 74px);
+  position: relative;
+}
+#map {
+  position: absolute;
+  inset: 0;
+}
+aside,
+#tools button,
+#zoom,
+dialog,
+#toggle {
+  box-shadow: 0 4px 22px #213c3930;
+}
+aside {
+  background: white;
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  bottom: 24px;
+  width: 395px;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cover {
+  background:
+    linear-gradient(0deg, #071715bf, transparent 98%),
+    url(8.jpg) center 56% / cover;
+  color: white;
+  padding: 22px;
+  position: relative;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.cover button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #14202169;
+  color: white;
+  border: 1px solid #ffffff60;
+  padding: 8px;
+  border-radius: 50%;
+}
+h1 {
+  margin: 0 0 5px;
+  font-size: 32px;
+  letter-spacing: -1.3px;
+}
+.cover .row {
+  font-size: 14px;
+}
+.days {
+  display: flex;
+  gap: 8px;
+  padding: 18px 20px;
+  overflow: auto;
+  flex-shrink: 0;
+  border-bottom: 1px solid #eee;
+}
+.days button {
+  flex-shrink: 0;
+  background: #f3f5f5;
+  border-radius: 22px;
+  padding: 9px 17px;
+}
+.days .selected {
+  background: var(--green);
+  color: white;
+}
+.list {
+  overflow: auto;
+  padding: 0 20px;
+  flex: 1;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  margin: 19px 0 10px;
+}
+small {
+  font-size: 13px;
+  font-weight: 450;
+  color: #728084;
+  letter-spacing: 0;
+}
+.stop {
+  padding: 12px 0;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  gap: 13px;
+  position: relative;
+}
+.stop:not(:last-child):before {
+  content: "";
+  position: absolute;
+  border-left: 2px dotted #c4d4d1;
+  height: 100%;
+  left: 12px;
+  top: 50%;
+}
+.number,
+.pin b {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  height: 26px;
+  width: 26px;
+  flex-shrink: 0;
+  position: relative;
+}
+.stop img,
+.thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.stop span {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.stop time {
+  color: var(--green);
+  font-size: 12px;
+}
+.stop svg {
+  margin-left: auto;
+  color: #81908e;
+  width: 16px;
+}
+.add {
+  width: 100%;
+  border: 1px dashed #afc7c4;
+  color: var(--green);
+  margin: 10px 0 18px;
+}
+footer {
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+}
+footer a {
+  width: 100%;
+}
+#tools,
+#zoom,
+#toggle {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+}
+#tools button {
+  border-radius: 24px;
+}
+#zoom {
+  display: grid;
+  bottom: 40px;
+  top: auto;
+  border-radius: 13px;
+  overflow: hidden;
+}
+#zoom button {
+  border-radius: 0;
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+}
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 4px #102f3040);
+}
+.pin b {
+  width: 40px;
+  height: 40px;
+  border: 3px solid white;
+  font: 800 17px DM;
+}
+.pin span {
+  background: white;
+  font: 700 13px DM;
+  padding: 5px 9px;
+  border-radius: 8px;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+dialog {
+  width: min(420px, 94vw);
+  border: 0;
+  color: inherit;
+  padding: 24px;
+  border-radius: 20px;
+}
+dialog::backdrop {
+  background: #13272855;
+}
+dialog h2 {
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+dialog button,
+dialog a,
+input,
+select {
+  border: 1px solid #dde5e3;
+  width: 100%;
+  margin: 5px 0;
+}
+dialog h2 button {
+  width: auto;
+  padding: 7px;
+}
+input,
+select {
+  cursor: auto;
+}
+p {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+output {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px;
+  background: #152a30;
+  color: white;
+  border-radius: 14px;
+  z-index: 20;
+}
+#toggle {
+  display: none;
+}
+@media (max-height: 830px) {
+  .cover {
+    min-height: 119px;
+  }
+  .stop {
+    padding: 8px 0;
+  }
+  .stop img,
+  .thumb {
+    width: 53px;
+    height: 53px;
+  }
+  .days {
+    padding: 12px 20px;
+  }
+}
+@media (max-width: 780px) {
+  header {
+    height: 60px;
+  }
+  main {
+    height: calc(100dvh - 60px);
+  }
+  strong {
+    font-size: 22px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    font-size: 0;
+    gap: 0;
+    padding: 10px;
+    height: 60px;
+  }
+  .ai {
+    padding: 10px;
+    font-size: 12px;
+  }
+  aside {
+    inset: 10px;
+    width: auto;
+  }
+  #tools,
+  #zoom,
+  .show aside {
+    display: none;
+  }
+  .show #tools,
+  .show #zoom,
+  #toggle {
+    display: flex;
+  }
+  #zoom {
+    flex-direction: column;
+  }
+  #toggle {
+    top: auto;
+    bottom: 90px;
+    right: 20px;
+    background: #193033;
+    color: white;
+    border-radius: 30px;
+  }
+  .show #toggle {
+    right: auto;
+    left: 20px;
+    bottom: 36px;
+  }
+  .days button {
+    padding: 8px 12px;
+  }
+}

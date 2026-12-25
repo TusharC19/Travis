@@ -1,0 +1,23 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.cjs",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "lucide": "^0.468.0",
+    "maplibre-gl": "5.6",
+    "playwright": "^1.66.1",
+    "undici": "^8.14.1"
+  }
+}

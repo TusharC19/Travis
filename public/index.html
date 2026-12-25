@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Roam • Trip planner</title>
+  <link rel="stylesheet" href="/map.css" /><link
+    rel="stylesheet"
+    href="/app.css"
+  />
+  <header>
+    <strong><i data-lucide="send"></i>Roam</strong>
+    <nav>
+      <button onclick="trips()">
+        <i data-lucide="briefcase-business"></i>My trips</button
+      ><button onclick="search()"><i data-lucide="compass"></i>Explore</button
+      ><button onclick="saved()"><i data-lucide="bookmark"></i>Saved</button>
+    </nav>
+    <button class="ai" onclick="ask()">
+      <i data-lucide="sparkles"></i>Ask Roam
+    </button>
+  </header>
+  <main>
+    <div id="map"></div>
+    <aside></aside>
+    <div id="tools">
+      <button onclick="search()">
+        <i data-lucide="search"></i>Search places</button
+      ><button onclick="traffic()">
+        <i data-lucide="traffic-cone"></i>Traffic
+      </button>
+    </div>
+    <div id="zoom">
+      <button title="My location" onclick="locate()">
+        <i data-lucide="locate-fixed"></i></button
+      ><button title="Fit stops" onclick="fit()">
+        <i data-lucide="scan"></i></button
+      ><button title="Zoom in" onclick="map.zoomIn()">
+        <i data-lucide="plus"></i></button
+      ><button title="Zoom out" onclick="map.zoomOut()">
+        <i data-lucide="minus"></i>
+      </button>
+    </div>
+    <button
+      id="toggle"
+      onclick="
+        document.body.classList.toggle('show');
+        this.innerText = document.body.classList.contains('show')
+          ? 'Itinerary'
+          : 'Map';
+      "
+    >
+      Map
+    </button>
+  </main>
+  <dialog></dialog>
+  <output hidden></output>
+  <script src="/icons.js"></script>
+  <script src="/map.js"></script>
+  <script src="/app.js"></script>
+</html>
